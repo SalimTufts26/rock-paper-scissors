@@ -11,11 +11,11 @@ let getComputerChoice = function(){
 
   // Print the computer's choice by translating integer to interpreted value.
   if (num === 1) {
-    console.log(`The computer chose ROCK`);
+    alert(`The computer chose ROCK`);
   } else if (num === 2){
-    console.log(`The computer chose PAPER`);
+    alert(`The computer chose PAPER`);
   } else {
-    console.log(`The computer chose SCISSORS`);
+    alert(`The computer chose SCISSORS`);
   }
   return num;
 
@@ -24,11 +24,14 @@ let getComputerChoice = function(){
 
 // Determine human choice
 let getHumanChoice = function() {
+
   // Prompt for choice
   const choice = prompt('Rock, Paper, or Scissors?');
 
   // Print out your choice for comparison
-  console.log(`You chose ${choice.toUpperCase()}`);
+  alert(`You chose ${choice.toUpperCase()}`);
+
+  // Translate string to respective integer for comparison in playRound
   return (choice.toUpperCase() === 'ROCK') ? 1
   : (choice.toUpperCase() === 'PAPER') ? 2
   : 3;
@@ -40,24 +43,26 @@ function playRound(humanChoice, computerChoice) {
     humanScore = humanScore + 1;
     return 'You Win!';
   } else if (humanChoice === computerChoice){
-    return `It's a tie! \n`;
+    return `It's a tie!`;
   } else {
     computerScore = computerScore + 1;
     return 'Sorry, you lose...';
   }
 }
-console.log(playRound(getHumanChoice(), getComputerChoice()));
-console.log(`The score is: \nComputer: ${computerScore} \nPlayer: ${humanScore}`);
+
+function playGame() {
+  for (i = 0; i < 5; i++) {
+    alert(`Round ${i + 1}!`)
+    alert(playRound(getHumanChoice(), getComputerChoice()));
+    alert(`The score is: \nComputer: ${computerScore} \nPlayer: ${humanScore}`);
+  }
+  return (humanScore > computerScore) ?
+  'Congradulations, you won! \n the final score is: \nComputer: ${computerScore} \nPlayer: ${humanScore}'
+  : 'Good game! the final score is: \nComputer: ${computerScore} \nPlayer: ${humanScore}';
+}
+
+console.log(playGame());
 /*
-
--------------------
-Round Play Function (a[humanChoice], b(computerChoice))
--------------------
-Create userWin variable, and set it equal to win conditions.
-IF a is greater than b OR a is equal to 1 and b is equal to 3, userWin is true.
-IF userwin is true, increment humanscore, return "you win"
-ELSE increment computerscore, return "you lose".
-
 ----------
 Play game Logic
 ----------
