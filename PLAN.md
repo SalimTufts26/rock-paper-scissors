@@ -17,9 +17,9 @@ Assignment
 - The winner will be announced at the end of each round.
 - The game will play 5 rounds.
 
-----------
+-----
 Plan
-----------
+-----
 - Build the pseudo-code for each component, one by one.
 - Convert pseudo-code to JS line by line, testing as you go.
 - After each individual component works as intended, link them together and test.
