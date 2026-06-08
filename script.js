@@ -50,25 +50,21 @@ function playRound(humanChoice, computerChoice) {
   }
 }
 
+// playGame function calls the playRound function 5 times, and returns the score after each round.
 function playGame() {
+
+  // Iterate round, alert the round, alert the result of previous round, alert total score.
   for (i = 0; i < 5; i++) {
     alert(`Round ${i + 1}!`)
     alert(playRound(getHumanChoice(), getComputerChoice()));
     alert(`The score is: \nComputer: ${computerScore} \nPlayer: ${humanScore}`);
   }
-  return (humanScore > computerScore) ?
-  'Congradulations, you won! \n the final score is: \nComputer: ${computerScore} \nPlayer: ${humanScore}'
-  : 'Good game! the final score is: \nComputer: ${computerScore} \nPlayer: ${humanScore}';
+
+  // After all 5 games are complete, display different messages depending on final score.
+  return (humanScore > computerScore) ?   `Congradulations, you won!`
+  : (humanScore === computerScore) ? `Holy moly it's a tie!`
+  :`Good game!`;
 }
 
 console.log(playGame());
-/*
-----------
-Play game Logic
-----------
-IF i equals zero; i is less than or equal to 4, i++
-CALL play round function.
-ELSE return the final score was computer {score} player {score}.
-
-
-*/
+console.log(`The final score is: \nComputer: ${computerScore} \nPlayer: ${humanScore}`)
