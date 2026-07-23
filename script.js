@@ -37,6 +37,10 @@ let getHumanChoice = function() {
   : 3;
 }
 
+// Rock == 1
+// paper == 2
+// scissors == 3
+
 // playRound runs one round of rock paper scissors.
 function playRound(humanChoice, computerChoice) {
   if (humanChoice > computerChoice || humanChoice === 1 && computerChoice === 3) {
@@ -51,7 +55,7 @@ function playRound(humanChoice, computerChoice) {
 }
 
 // playGame function calls the playRound function 5 times, and returns the score after each round.
-function playGame() {
+/* function playGame() {
 
   // Iterate round, alert the round, alert the result of previous round, alert total score.
   for (i = 0; i < 5; i++) {
@@ -64,7 +68,7 @@ function playGame() {
   return (humanScore > computerScore) ?   `Congradulations, you won!`
   : (humanScore === computerScore) ? `Holy moly it's a tie!`
   :`Good game!`;
-}
+} */
 
-console.log(playGame());
+alert(playGame());
 console.log(`The final score is: \nComputer: ${computerScore} \nPlayer: ${humanScore}`)
