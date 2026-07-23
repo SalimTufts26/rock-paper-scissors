@@ -2,6 +2,18 @@
 let humanScore = 0;
 let computerScore = 0;
 
+// Create & append buttons
+const rockButton = document.createElement("button");
+const paperButton = document.createElement("button");
+const scissorsButton = document.createElement("button");
+const buttonsDiv = document.querySelector("#buttons");
+rockButton.textContent = "Rock";
+paperButton.textContent = "Paper";
+scissorsButton.textContent = "Scissors";
+buttonsDiv.appendChild(rockButton);
+buttonsDiv.appendChild(paperButton);
+buttonsDiv.appendChild(scissorsButton);
+
 // Determines computer choice
 // Rock, paper, and scissors are represented by integers 1, 2, and 3.
 let getComputerChoice = function(){
